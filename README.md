@@ -17,6 +17,7 @@ When GitHub Pages is enabled for the `main` branch, students open:
 - **Lessons 1.11 and 1.12 - The Moral Crossroads:** `https://fslb10.github.io/4M-Activity-Hub/unit-1/moral-crossroads/`
 - **Lesson 2.1 - Exegesis in Practice:** `https://fslb10.github.io/4M-Activity-Hub/unit-2/exegesis-in-practice/`
 - **Lesson 2.2 - Four Senses in Practice:** `https://fslb10.github.io/4M-Activity-Hub/unit-2/four-senses-in-practice/`
+- **Lessons 3.1–3.3 - Exploring Justice:** `https://fslb10.github.io/4M-Activity-Hub/unit-3/exploring-justice/`
 
 ## Repository structure
 
@@ -41,11 +42,14 @@ When GitHub Pages is enabled for the `main` branch, students open:
 │   │   └── index.html            # Standalone Unit 1.12 student lab
 │   └── moral-crossroads/
 │       └── index.html            # Two-part activity for Lessons 1.11 and 1.12
-└── unit-2/
-    ├── exegesis-in-practice/
-    │   └── index.html            # Self-contained Unit 2.1 activity and PIN-gated teacher guide
-    └── four-senses-in-practice/
-        └── index.html            # Self-contained 15-minute Unit 2.2 practice and teacher guide
+├── unit-2/
+│   ├── exegesis-in-practice/
+│   │   └── index.html            # Self-contained Unit 2.1 activity and PIN-gated teacher guide
+│   └── four-senses-in-practice/
+│       └── index.html            # Self-contained 15-minute Unit 2.2 practice and teacher guide
+└── unit-3/
+    └── exploring-justice/
+        └── index.html            # Lessons 3.1–3.3 activity
 ```
 
 Use the pattern `unit-N/activity-name/` for new assignments. Every activity should have its own `index.html`, a clear link on the hub landing page, and a one-paragraph explanation of outcomes and submissions. Shared components can be introduced in `/shared/` later, if useful. Do not mix private student submissions into this public repository.
@@ -83,6 +87,10 @@ Students use six stages: group focus → accurate Unit 1.8 understanding → a r
 ## Lesson 2.2 four senses activity
 
 **Four Senses in Practice** is a 15-minute formative activity based on Lesson 2.2 and the three-passage Four Senses assignment. It expands the choice set to ten different passages, none of which duplicates the primary passages in Unit 2.1 Exegesis in Practice. A student or pair reads one assigned passage and writes short literal, allegorical, moral, and anagogical responses, then uses a four-point self-check. The page offers NRSVCE reading links, USCCB context notes, browser autosave, a portable JSON backup, readable text download, and a print view. No answer is submitted or graded automatically. The teacher guide uses the same classroom PIN prompt as Unit 2.1 and locks again on reload; the public static site does not provide secure authentication.
+
+## Lessons 3.1–3.3 justice activity
+
+**Exploring Justice** is a 50–60 minute activity on types of justice, Jesus’ teaching, and the Beatitudes. The page includes guided readings, practice checks, and six written responses. Students can resume a draft in the same browser and download a text copy to turn in as directed by their teacher.
 
 ## Save, portability, and privacy
 

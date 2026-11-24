@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A guided introduction to justice, Jesus’ teaching, and the Beatitudes for HRE4M1.">
+<title>Exploring Justice | HRE4M1</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #211c29; --muted: #554c60; --paper: #f7f4ed; --card: #fffdf8;
+    --plum: #4e3263; --dark: #2e2238; --line: #d9cfdd; --tint: #efe7f3;
+    --warm: #f4ebd5; --success: #275348; --error: #922c37;
+    font: 16px/1.55 "Segoe UI", system-ui, sans-serif;
+    color: var(--ink); background: var(--paper);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body, h1, h2, h3, p, dl, dd, ul, ol { margin: 0; }
+  [hidden] { display: none !important; }
+  h1,h2 { font-family: Georgia, serif; font-weight: 500; line-height: 1.12; letter-spacing: -.035em; }
+  h1 { font-size: clamp(2.65rem, 7vw, 4.6rem); }
+  h2 { font-size: clamp(1.95rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.17rem; line-height: 1.3; }
+  p + p { margin-top: .55rem; }
+  button,input,textarea,select { font: inherit; color: inherit; }
+  button,select,summary { cursor: pointer; }
+  a { color: var(--plum); text-underline-offset: .15em; }
+  :focus-visible { outline: 3px solid #9b5e08; outline-offset: 3px; }
+  .wrap { width: min(1110px, calc(100% - 2 * clamp(14px, 4vw, 48px))); margin-inline: auto; }
+  .mast { background: var(--dark); color: #fff9ef; }
+  .hero { padding-block: clamp(22px, 4vw, 42px); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; }
+  .hero p:not(.eyebrow) { max-width: 40ch; color: #f4ebf5; }
+  .eyebrow { color: var(--plum); font-size: .78rem; font-weight: 750; letter-spacing: .095em; text-transform: uppercase; margin-bottom: .42rem; }
+  .hero .eyebrow { color: #f1d59b; }
+  .layout { display: grid; grid-template-columns: minmax(188px,.32fr) minmax(0,1fr); gap: clamp(20px, 4.5vw, 52px); padding-block: 1.55rem 3rem; align-items: start; }
+  .sidebar { min-width: 0; position: sticky; top: 1rem; }
+  .steps { display: grid; gap: .36rem; margin-top: .65rem; }
+  .steps button { text-align: left; width: 100%; padding: .48rem .65rem; background: transparent; border-color: transparent; }
+  .steps small { display: block; font-weight: 500; color: var(--muted); }
+  .steps button[aria-current=step] { background: var(--tint); border-color: #a895b0; color: var(--dark); }
+  button:hover, .steps button:hover { background: var(--tint); }
+  .save-box { margin-top: .95rem; border-top: 1px solid var(--line); padding-top: .75rem; }
+  .save-box p { color: var(--muted); font-size: .85rem; }
+  #completion { font-weight: 650; margin-bottom: .3rem; }
+  .stage, .panel { min-width: 0; }
+  .panel > header { margin-bottom: 1.05rem; }
+  .panel > header > p:not(.eyebrow) { color: var(--muted); margin-top: .55rem; max-width: 69ch; }
+  .lesson-notes { display: inline-block; margin-top: .75rem; padding: .42rem .65rem; border: 1px solid var(--line); border-radius: 7px; background: var(--card); font-weight: 650; }
+  .lesson-notes:hover { background: var(--tint); }
+  .stack { display: grid; gap: 1rem; }
+  .split { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .85rem; }
+  .card, fieldset, details.reading { min-width: 0; padding: clamp(13px,2.4vw,20px); border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+  .case { border-left: 4px solid #916623; background: var(--warm); }
+  .case h3, .card h3, fieldset h3 { margin-bottom: .45rem; }
+  .case p { max-width: 70ch; }
+  .definition-row { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .65rem; }
+  .definition-row .card { padding: .78rem; }
+  dt { font-weight: 750; }
+  dd { margin-top: .2rem; }
+  .muted,.hint { color: var(--muted); }
+  .hint { display: block; font-size: .91rem; margin: .15rem 0 .45rem; max-width: 72ch; }
+  .read-list { padding-left: 1.15rem; }
+  .read-list li + li { margin-top: .28rem; }
+  label, legend { font-weight: 700; }
+  .field label { display: block; margin-bottom: .23rem; }
+  fieldset { margin: 0; }
+  legend { padding-inline: .3rem; color: var(--plum); }
+  input[type=text], select, textarea { width: 100%; min-height: 43px; background: white; padding: .52rem .62rem; border: 1px solid #a291a9; border-radius: 7px; }
+  textarea { display: block; resize: vertical; min-height: 95px; }
+  button { min-height: 41px; background: var(--card); border: 1px solid #a894b0; border-radius: 7px; padding: .45rem .8rem; font-weight: 650; }
+  button.primary { background: var(--plum); color: white; border-color: var(--plum); }
+  button.primary:hover { background: var(--dark); }
+  .page-nav { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-top: 1.25rem; padding-top: .9rem; border-top: 1px solid var(--line); }
+  details.reading summary { color: var(--plum); font-weight: 730; }
+  details.reading[open] summary { margin-bottom: .65rem; }
+  .check { margin-top: .65rem; }
+  .feedback { color: var(--success); font-weight: 600; font-size: .91rem; }
+  .feedback[data-retry] { color: var(--error); }
+  .feedback:not(:empty) { margin-top: .55rem; }
+  .verses { display: grid; gap: .55rem; }
+  .verse { padding: .67rem .78rem; background: var(--tint); border-left: 3px solid #9479a3; }
+  .verse strong { color: var(--dark); }
+  .beatitudes { display: grid; gap: .5rem; margin-top: .45rem; }
+  .beatitudes div { border-bottom: 1px solid var(--line); padding-bottom: .45rem; }
+  .beatitudes dd { color: var(--muted); }
+  .review-list { padding: 0; list-style: none; }
+  .review-list li + li { margin-top: .38rem; }
+  .review-list button { width: 100%; text-align: left; }
+  #submission-status:not(:empty) { margin-top: .55rem; }
+  @media(max-width: 720px) {
+    .layout { grid-template-columns: 1fr; gap: .85rem; }
+    .sidebar { position: static; }
+    .steps { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .steps button { border-color: var(--line); font-size: .9rem; min-height: 53px; }
+    .save-box { display: flex; flex-wrap: wrap; gap: .25rem .85rem; }
+    .save-box p { margin: 0; }
+  }
+  @media(max-width: 520px) {
+    .split,.definition-row { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="mast">
+    <div class="wrap hero">
+      <div><p class="eyebrow">HRE4M1 · Faith in Action · Lessons 3.1–3.3</p><h1>Exploring Justice</h1></div>
+      <p>What would it take to make a situation just? Start with a school decision, explore Jesus’ teaching, and return to the situation with fresh eyes.</p>
+    </div>
+  </header>
+  <main class="wrap layout">
+    <aside class="sidebar">
+      <p class="eyebrow">Your walkthrough</p>
+      <nav id="steps" class="steps" aria-label="Activity steps"></nav>
+      <div class="save-box"><p id="completion"></p><p id="save-status" role="status">Your work stays in this browser.</p></div>
+    </aside>
+
+    <form id="activity" class="stage" novalidate>
+      <section class="panel" id="start" aria-labelledby="start-heading">
+        <header><p class="eyebrow">About one class period · 50–60 minutes</p><h2 id="start-heading" tabindex="-1">Start here</h2><p>Use short readings, Bible stories, and a school situation to explore what justice means, how Jesus teaches it, and how the Beatitudes can guide our choices.</p></header>
+        <div class="stack">
+          <div class="card">
+            <h3>How to complete this activity</h3>
+            <ol class="read-list">
+              <li><strong>Start below.</strong> Enter your name, read the school situation, and make a first choice. You’ll come back to it at the end.</li>
+              <li><strong>Read the lesson notes and the information on screen.</strong> Work through Lessons 3.1, 3.2, and 3.3 in order. Use the PDF link at the top of each lesson to read its notes before doing the activities in that section.</li>
+              <li><strong>Complete each section.</strong> Try the quick checks and write the six short responses. In the final reflection, use what you learned to revisit your first choice.</li>
+              <li><strong>Review and download.</strong> Check that your name and all responses are there. Select <strong>Download my work</strong>, then turn in the text file as directed by your teacher.</li>
+            </ol>
+          </div>
+          <div class="field"><label for="student">Your name</label><input id="student" name="student" type="text" maxlength="100" autocomplete="name"></div>
+          <div class="card case">
+            <h3>Six recording kits</h3>
+            <p>A school has six recording kits for a media project. Twelve students need them. The sign-out desk opens only after school. Some students have jobs, teams, or family responsibilities and cannot stay.</p>
+          </div>
+          <div class="field">
+            <label for="initial">What would you try first?</label>
+            <span class="hint" id="initial-hint">Record your starting choice. You’ll return to it at the end.</span>
+            <select name="initial" id="initial" aria-describedby="initial-hint">
+              <option value="">Choose a starting idea</option>
+              <option>Keep first-come, first-served sign-out.</option>
+              <option>Draw six names from everyone who needs a kit.</option>
+              <option>Rotate the kits on a schedule.</option>
+              <option>Find out who cannot borrow a kit at the current time.</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="justice" aria-labelledby="justice-heading" hidden>
+        <header><p class="eyebrow">Lesson 3.1 · 11 minutes</p><h2 id="justice-heading" tabindex="-1">What does justice ask?</h2><p>In Catholic teaching, justice is a virtue, or good habit. It means consistently giving God and our neighbours what we owe them in our actions and relationships.</p>
+        </header>
+        <div class="stack">
+          <div class="card">
+            <h3>Two ideas behind justice</h3>
+            <p><strong>Human dignity</strong> means every person has worth because they are made in God’s image. <strong>The common good</strong> means the conditions that help everyone in a community live and do well. Together they prompt us to ask who can take part and who is being left out.</p>
+          </div>
+          <dl class="definition-row">
+            <div class="card"><dt>Distributive</dt><dd>How resources, benefits, and responsibilities are shared.</dd></div>
+            <div class="card"><dt>Commutative</dt><dd>Whether people deal honestly with one another and keep their agreements.</dd></div>
+            <div class="card"><dt>Compassionate</dt><dd>How people use mercy and practical care to respond to need or harm.</dd></div>
+          </dl>
+          <div class="card case"><h3>Two more details</h3><p>One student keeps a kit past the agreed return time. Another student asks for a different pickup time and gets mocked in the group chat.</p></div>
+          <fieldset class="stack">
+            <legend>Match each question with a type of justice</legend>
+            <div class="field" data-match="distributive"><label for="access">Who can get a kit when the desk only opens after school?</label><select name="access" id="access"></select></div>
+            <div class="field" data-match="commutative"><label for="agreement">What does the borrower owe the next student after missing the return time?</label><select name="agreement" id="agreement"></select></div>
+            <div class="field" data-match="compassionate"><label for="care">How could a classmate support the student who was mocked?</label><select name="care" id="care"></select></div>
+            <div><button type="button" id="check-matches">Check my matches</button><p class="feedback" id="match-feedback" role="status"></p></div>
+          </fieldset>
+          <div class="field"><label for="matchWhy">1. Explain one of your matches</label><span class="hint" id="matchWhy-hint">Name the type of justice you chose. Point to one detail that makes it fit. Write one or two sentences.</span><textarea id="matchWhy" name="matchWhy" maxlength="1600" aria-describedby="matchWhy-hint"></textarea></div>
+          <div class="field"><label for="school">2. Change the borrowing process</label><span class="hint" id="school-hint">Propose one change the school could make. Say who would benefit and how your change could help people take part. Write one or two sentences.</span><textarea id="school" name="school" maxlength="1600" aria-describedby="school-hint"></textarea></div>
+        </div>
+      </section>
+
+      <section class="panel" id="jesus" aria-labelledby="jesus-heading" hidden>
+        <header><p class="eyebrow">Lesson 3.2 · 17 minutes</p><h2 id="jesus-heading" tabindex="-1">How does Jesus teach justice?</h2><p>Jesus uses <strong>parables</strong>, short stories that invite listeners to think about God and how to live. Open each story, read it, and try its quick check.</p>
+        </header>
+        <div class="stack">
+          <details class="reading"><summary>The Workers in the Vineyard · Matthew 20:1–16</summary>
+            <p>A landowner agrees to a full day’s wage with the people he hires first. He hires other workers later. At the end of the day, he pays everyone the same amount. The first workers complain. The landowner explains that he kept his agreement with them and chose to be generous to the late arrivals.</p>
+            <div class="field check"><label for="vineyard">What makes the ending surprising?</label><select name="vineyard" id="vineyard"><option value="">Choose a detail</option><option value="a">The landowner changes the agreed wage for the first group.</option><option value="b">The late arrivals receive the same pay as the first group.</option><option value="c">The late arrivals are sent home without pay.</option></select></div>
+            <button class="check" type="button" data-check="vineyard">Check</button><p class="feedback" id="vineyard-feedback" role="status"></p>
+          </details>
+          <details class="reading"><summary>The Unforgiving Servant · Matthew 18:21–35</summary>
+            <p>A king cancels a servant’s enormous debt when the servant begs for time. The servant then demands payment of a much smaller debt from another person and has that person put in prison. When the king hears what happened, he asks why the servant did not show the same mercy he had received.</p>
+            <div class="field check"><label for="servant">Which two actions does the story place side by side?</label><select name="servant" id="servant"><option value="">Choose a pair</option><option value="a">The king cancels a debt, and the servant cancels another debt.</option><option value="b">The king asks for more time, and the servant agrees.</option><option value="c">The king cancels a debt, and the servant refuses mercy to someone else.</option></select></div>
+            <button class="check" type="button" data-check="servant">Check</button><p class="feedback" id="servant-feedback" role="status"></p>
+          </details>
+          <details class="reading"><summary>The Good Samaritan · Luke 10:25–37</summary>
+            <p>A traveller is attacked and left wounded. Two people pass by. A Samaritan, a person from a community many of Jesus’ listeners regarded as outsiders, stops, treats the traveller’s wounds, takes him to an inn, and pays for his care. Jesus asks which person acted as a neighbour to the traveller.</p>
+            <div class="field check"><label for="neighbour">Who acted as a neighbour?</label><select name="neighbour" id="neighbour"><option value="">Choose a person</option><option value="a">The first passerby</option><option value="b">The Samaritan</option><option value="c">The second passerby</option></select></div>
+            <button class="check" type="button" data-check="neighbour">Check</button><p class="feedback" id="neighbour-feedback" role="status"></p>
+          </details>
+          <div class="field"><label for="samaritan">3. Find evidence of care</label><span class="hint" id="samaritan-hint">In the Good Samaritan, name one specific thing the Samaritan does and explain how it helps the wounded traveller. Write one or two sentences.</span><textarea name="samaritan" id="samaritan" maxlength="1600" aria-describedby="samaritan-hint"></textarea></div>
+          <div class="card stack">
+            <div><h3>What is the Sermon on the Mount?</h3><p>Matthew 5–7 brings together Jesus’ teaching on life in God’s Kingdom. Jesus teaches his disciples on a mountain, with the crowds listening. He opens with the Beatitudes and goes on to teach about relationships, prayer, trust in God, and putting his words into practice.</p></div>
+            <p><strong>Righteousness</strong> means living in right relationship with God and others. It involves our motives and what we do. Read the passage summaries below and look for how an existing teaching about love of neighbour becomes a specific action.</p>
+            <div class="verses" aria-label="Scripture summaries">
+              <p class="verse"><strong>Leviticus 19:17–18.</strong> God’s people are called to give up hatred and revenge, avoid holding grudges, and love their neighbours as themselves.</p>
+              <p class="verse"><strong>Matthew 5:17.</strong> Jesus says that he came to fulfill the Law and the Prophets. In this lesson, <strong>fulfill</strong> means to bring to fullness and show the Law’s deepest purpose.</p>
+              <p class="verse"><strong>Matthew 5:21–24.</strong> Jesus starts with the command against murder and speaks about anger and insults. If someone bringing a gift to the altar remembers that another person has something against them, Jesus tells the worshipper to go and seek reconciliation before returning with the gift. <strong>Reconciliation</strong> means taking steps to repair a damaged relationship.</p>
+            </div>
+            <p>In Catholic teaching, Jesus lives the love he teaches, and the Holy Spirit helps his followers live it too.</p>
+          </div>
+          <div class="field"><label for="law">4. Put the passages together</label><span class="hint" id="law-hint">Who remembers the problem in Matthew 5:23–24? What does Jesus ask that person to do first? Connect that action to one instruction from Leviticus. Write two or three sentences.</span><textarea name="law" id="law" maxlength="1600" aria-describedby="law-hint"></textarea></div>
+        </div>
+      </section>
+
+      <section class="panel" id="beatitudes" aria-labelledby="beatitudes-heading" hidden>
+        <header><p class="eyebrow">Lesson 3.3 · 14 minutes</p><h2 id="beatitudes-heading" tabindex="-1">Read the Beatitudes</h2><p>In Matthew 5:3–12, Jesus opens the Sermon with blessings. Each one names people and announces a promise connected to God’s Kingdom, which means God’s reign.</p>
+        </header>
+        <div class="stack">
+          <div class="card">
+            <h3>Try one together</h3>
+            <p><strong>Matthew 5:4.</strong> Jesus blesses people who mourn and promises that they will be comforted. To mourn is to grieve after a loss or deep hurt.</p>
+            <div class="field check"><label for="mourn">Which sentence expresses the hope in this blessing?</label><select id="mourn" name="mourn"><option value="">Choose an interpretation</option><option value="a">God promises comfort in grief.</option><option value="b">Sadness must end before God can bless someone.</option><option value="c">Grief brings success or popularity.</option></select></div>
+            <button class="check" type="button" data-check="mourn">Check</button><p class="feedback" id="mourn-feedback" role="status"></p>
+          </div>
+          <details class="reading" open><summary>All eight blessings · Matthew 5:3–12</summary>
+            <p class="hint">Read whom Jesus blesses and the promise in student-friendly language.</p>
+            <dl class="beatitudes" id="beatitude-list"></dl>
+          </details>
+          <div class="card case"><h3>Return to the group chat</h3><p>The student who asked for a different pickup time is being mocked. Other students see the messages. One of them is deciding whether to speak up, check in privately, or involve someone who can help.</p></div>
+          <div class="field"><label for="beatitude">Choose a different Beatitude to explore</label><select name="beatitude" id="beatitude"></select><p class="hint" id="beatitude-hint"></p></div>
+          <div class="field"><label for="blessing">5. Connect the blessing to a choice</label><span class="hint" id="blessing-hint">Explain whom Jesus blesses and what he promises in your chosen Beatitude. Describe one action someone could take in this situation and explain how it connects. Write two or three sentences.</span><textarea id="blessing" name="blessing" maxlength="1600" aria-describedby="blessing-hint"></textarea></div>
+        </div>
+      </section>
+
+      <section class="panel" id="reflect" aria-labelledby="reflect-heading" hidden>
+        <header><p class="eyebrow">Reflect · 6 minutes</p><h2 id="reflect-heading" tabindex="-1">Revisit your first decision</h2><p>Look back at the choice you made at the start. Use one of the ideas you explored to explain how you would respond now.</p></header>
+        <div class="stack">
+          <div class="card case"><h3>Your first choice</h3><p id="first-choice"></p><p class="muted">Keep your choice in mind as you consider the borrowing process and the way people were treated.</p></div>
+          <div class="field"><label for="reflection">6. What would make this situation more just?</label><span class="hint" id="reflection-hint">Name one change the school could make and one action a person could take. Explain one choice using a type of justice, a parable, Jesus’ teaching on reconciliation, or a Beatitude. Write three or four sentences.</span><textarea id="reflection" name="reflection" maxlength="2200" aria-describedby="reflection-hint"></textarea></div>
+        </div>
+      </section>
+
+      <section class="panel" id="submit" aria-labelledby="submit-heading" hidden>
+        <header><p class="eyebrow">Download · 4 minutes</p><h2 id="submit-heading" tabindex="-1">Review and download</h2><p>Check that your name and all responses are there. Select <strong>Download my work</strong>, then turn in the text file as directed by your teacher.</p></header>
+        <div class="stack">
+          <div class="card"><h3>Review your work</h3><ul class="review-list" id="review-items"></ul></div>
+          <div><button type="submit" class="primary" id="submit-work">Download my work</button></div>
+          <p id="submission-status" class="feedback" role="status"></p>
+          <details class="reading"><summary>Lesson and Scripture sources</summary>
+            <p>HRE4M1 Unit 3.1 <em>Justice</em>, Unit 3.2 <em>Jesus and Justice</em>, and Unit 3.3 <em>The Beatitudes</em>. Use the lesson notes provided by your teacher for more detail. Use the Scripture links below to read the full passages.</p>
+            <p><a href="https://bible.usccb.org/bible/leviticus/19" target="_blank" rel="noopener">Leviticus 19</a> · <a href="https://bible.usccb.org/bible/matthew/5" target="_blank" rel="noopener">Matthew 5</a> · <a href="https://bible.usccb.org/bible/matthew/18" target="_blank" rel="noopener">Matthew 18</a> · <a href="https://bible.usccb.org/bible/matthew/20" target="_blank" rel="noopener">Matthew 20</a> · <a href="https://bible.usccb.org/bible/luke/10" target="_blank" rel="noopener">Luke 10</a></p>
+          </details>
+        </div>
+      </section>
+      <nav class="page-nav" aria-label="Move through activity"><button type="button" id="back">← Back</button><button class="primary" type="button" id="next">Next →</button></nav>
+    </form>
+  </main>
+</div>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const form = $("activity");
+  const storageKey = "hre4m1.unit3.justice-discovery.v1";
+  const sections = [
+    ["start", "Start here", "4 min"], ["justice", "3.1 Justice", "11 min"],
+    ["jesus", "3.2 Jesus and Justice", "17 min"], ["beatitudes", "3.3 The Beatitudes", "14 min"],
+    ["reflect", "Reflect", "6 min"], ["submit", "Download", "4 min"]
+  ];
+  const writing = [
+    ["matchWhy", "Explain one justice match", 1], ["school", "Change the borrowing process", 1],
+    ["samaritan", "Find evidence of care", 2], ["law", "Put the passages together", 2],
+    ["blessing", "Connect the blessing to a choice", 3], ["reflection", "What would make the situation more just?", 4]
+  ];
+  const blessings = [
+    ["5:3","Poor in spirit","People who recognize that they need God.","The Kingdom of Heaven belongs to them."],
+    ["5:4","Those who mourn","People who grieve.","God promises them comfort."],
+    ["5:5","The meek","People who use strength with gentleness and restraint.","They will inherit the earth."],
+    ["5:6","Those who hunger and thirst for righteousness","People who deeply desire and seek what is right in God’s eyes.","Their hunger for righteousness will be satisfied."],
+    ["5:7","The merciful","People who respond with compassion and make room for forgiveness.","They will receive mercy."],
+    ["5:8","The pure in heart","People whose intentions are sincere and directed toward God.","They will see God."],
+    ["5:9","The peacemakers","People who act to address conflict and help restore relationships.","They will be called children of God."],
+    ["5:10–12","Those persecuted for righteousness","People who face opposition for doing what is right or following Jesus.","The Kingdom of Heaven belongs to them."]
+  ];
+  const checks = {
+    vineyard: ["b", "The first workers received what they agreed to. The surprise is what the landowner gives those hired later.", "Look at how much each group receives at the end."],
+    servant: ["c", "The servant receives mercy from the king. His response to the person who owes him brings that difference into focus.", "Compare the king’s response to the first debt with the servant’s response to the second."],
+    neighbour: ["b", "The Samaritan acts as a neighbour by stopping and making sure the traveller receives care.", "Look for the person who stops and arranges care."],
+    mourn: ["a", "Jesus calls people blessed while they are still grieving. His promise gives them hope.", "Look at whom Jesus names and what he promises them."]
+  };
+  const matchFields = [...form.querySelectorAll("[data-match]")];
+  const reviewFields = [["student","Your name",0],["initial","Your first choice",0],
+    ...writing.slice(0,4),["beatitude","Your chosen Beatitude",3],...writing.slice(4)];
+  let step = 0;
+
+  matchFields.forEach(row => {
+    row.querySelector("select").innerHTML = '<option value="">Choose a type of justice</option><option value="distributive">Distributive justice</option><option value="commutative">Commutative justice</option><option value="compassionate">Compassionate justice</option>';
+  });
+  $("beatitude-list").innerHTML = blessings.map(([ref, name, meaning, promise]) =>
+    "<div><dt>" + name + " · Matthew " + ref + "</dt><dd>" + meaning + " " + promise + "</dd></div>").join("");
+  $("beatitude").innerHTML = '<option value="">Choose a Beatitude</option>' +
+    blessings.filter(([ref]) => ref !== "5:4").map(([ref, name]) =>
+      '<option value="' + ref + '">' + name + ' · Matthew ' + ref + '</option>').join("");
+  const fields = [...form.querySelectorAll("[name]")];
+  const value = name => $(name).value.trim();
+  const completed = () => writing.filter(([name]) => value(name)).length;
+
+  function updateHelp() {
+    const blessing = blessings.find(([ref]) => ref === value("beatitude"));
+    $("beatitude-hint").textContent = blessing ? blessing[2] + " " + blessing[3] : "";
+    $("first-choice").textContent = value("initial") || "You can record a first choice on the Start screen.";
+    $("completion").textContent = completed() + " of 6 written responses";
+  }
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify({step, fields:Object.fromEntries(fields.map(field => [field.name,field.value]))}));
+    } catch { $("save-status").textContent = "This browser can’t save a draft. Keep this tab open while you work."; }
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (saved?.fields) {
+      for (const field of fields) {
+        const previous = saved.fields[field.name];
+        if (typeof previous === "string") field.value = field.maxLength > 0 ? previous.slice(0,field.maxLength) : previous;
+      }
+      if (Number.isInteger(saved.step) && saved.step >= 0 && saved.step < sections.length) step = saved.step;
+    }
+  } catch { $("save-status").textContent = "A saved draft could not be opened."; }
+
+  $("steps").innerHTML = sections.map(([, title, time], i) =>
+    '<button type="button" data-step="' + i + '">' + title + '<small>' + time + '</small></button>').join("");
+  function review() {
+    $("review-items").innerHTML = reviewFields.map(([field, title, section]) =>
+      '<li><button type="button" data-step="' + section + '" data-field="' + field + '">' + title +
+      ' <span class="muted">· ' + (value(field) ? "Ready" : "To finish") + '</span></button></li>').join("");
+  }
+  function show(index, focus = true) {
+    step = index;
+    $("submission-status").textContent = "";
+    sections.forEach(([id], i) => { $(id).hidden = i !== step; });
+    [...$("steps").children].forEach((button, i) => {
+      if (i === step) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    $("back").hidden = step === 0;
+    $("next").hidden = step === sections.length - 1;
+    $("next").textContent = step === 0 ? "Begin Lesson 3.1 →" : "Next →";
+    if (step === sections.length - 1) review();
+    if (focus) $(sections[step][0] + "-heading").focus();
+    updateHelp();
+  }
+  $("back").addEventListener("click", () => { show(step - 1); save(); });
+  $("next").addEventListener("click", () => { show(step + 1); save(); });
+  document.addEventListener("click", event => {
+    const route = event.target.closest("[data-step]");
+    if (route) {
+      show(Number(route.dataset.step), !route.dataset.field);
+      if (route.dataset.field) $(route.dataset.field).focus();
+      save();
+    }
+    const check = event.target.closest("[data-check]");
+    if (check) {
+      const id = check.dataset.check;
+      const [correct, passed, clue] = checks[id];
+      setFeedback(id + "-feedback", value(id) ? (value(id) === correct ? passed : clue) : "Choose a response first.", value(id) !== correct);
+    }
+  });
+  function setFeedback(id, message, retry) {
+    const node = $(id);
+    node.textContent = message;
+    node.toggleAttribute("data-retry", retry);
+  }
+  $("check-matches").addEventListener("click", () => {
+    const attempted = matchFields.filter(row => row.querySelector("select").value);
+    const correct = attempted.filter(row => row.querySelector("select").value === row.dataset.match).length;
+    const message = attempted.length < 3 ? "Try a match for all three questions first." : correct === 3
+      ? "All three fit. Notice how access, keeping agreements, and care are different questions about justice."
+      : correct + " of 3 fit. Review the definitions. Look for whose access, agreement, or need is at issue in each question.";
+    setFeedback("match-feedback", message, correct !== 3);
+  });
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (step !== sections.length - 1) return;
+    if (reviewFields.some(([field]) => !value(field))) {
+      setFeedback("submission-status", "Use the review list to finish any items marked To finish.", true);
+      return;
+    }
+    save();
+    const responses = reviewFields.map(([field, title]) => title + "\n" + value(field));
+    const text = ["Exploring Justice · HRE4M1 · Lessons 3.1–3.3", ...responses].join("\n\n") + "\n";
+    const nameParts = value("student").normalize("NFC").match(/[\p{L}\p{N}\p{M}'’-]+/gu) || [];
+    const surname = nameParts.at(-1);
+    const firstInitial = Array.from(nameParts[0] || "")[0];
+    const nameStamp = surname ? (nameParts.length > 1 ? surname + "_" + firstInitial : surname) + "-" : "";
+    const url = URL.createObjectURL(new Blob([text], {type: "text/plain;charset=utf-8"}));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = nameStamp + "Exploring-Justice.txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setFeedback("submission-status", "Your download has started. Turn in the text file as directed by your teacher.", false);
+  });
+  form.addEventListener("input", event => {
+    const id = event.target.id;
+    if (Object.hasOwn(checks, id)) $(id + "-feedback").textContent = "";
+    if (matchFields.some(row => row.contains(event.target))) $("match-feedback").textContent = "";
+    updateHelp();
+    save();
+  });
+
+  show(step, false);
+})();
+</script>
+</body>
+</html>
