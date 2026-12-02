@@ -18,6 +18,7 @@ When GitHub Pages is enabled for the `main` branch, students open:
 - **Lesson 2.1 - Exegesis in Practice:** `https://fslb10.github.io/4M-Activity-Hub/unit-2/exegesis-in-practice/`
 - **Lesson 2.2 - Four Senses in Practice:** `https://fslb10.github.io/4M-Activity-Hub/unit-2/four-senses-in-practice/`
 - **Lessons 3.1–3.3 - Exploring Justice:** `https://fslb10.github.io/4M-Activity-Hub/unit-3/exploring-justice/`
+- **Lessons 3.4–3.9 - Unit 3 Practice Studio:** `https://fslb10.github.io/4M-Activity-Hub/unit-3/practice-studio/`
 
 ## Repository structure
 
@@ -48,8 +49,10 @@ When GitHub Pages is enabled for the `main` branch, students open:
 │   └── four-senses-in-practice/
 │       └── index.html            # Self-contained 15-minute Unit 2.2 practice and teacher guide
 └── unit-3/
-    └── exploring-justice/
-        └── index.html            # Lessons 3.1–3.3 activity
+    ├── exploring-justice/
+    │   └── index.html            # Lessons 3.1–3.3 activity
+    └── practice-studio/
+        └── index.html            # Lessons 3.4–3.9 practice quiz
 ```
 
 Use the pattern `unit-N/activity-name/` for new assignments. Every activity should have its own `index.html`, a clear link on the hub landing page, and a one-paragraph explanation of outcomes and submissions. Shared components can be introduced in `/shared/` later, if useful. Do not mix private student submissions into this public repository.
@@ -91,6 +94,10 @@ Students use six stages: group focus → accurate Unit 1.8 understanding → a r
 ## Lessons 3.1–3.3 justice activity
 
 **Exploring Justice** is a 50–60 minute activity on types of justice, Jesus’ teaching, and the Beatitudes. The page includes guided readings, practice checks, and six written responses. Students can resume a draft in the same browser and download a text copy to turn in as directed by their teacher.
+
+## Lessons 3.4–3.9 practice studio
+
+**Unit 3 Practice Studio** is a self-contained formative review activity covering Catholic social teaching, happiness and the good life, sin, reconciliation, grace and mercy, and the gifts of the Holy Spirit. It has 24 five-option reasoning questions, 18 true/false checks, and 30 scenario-based matching responses, with explanations, progress tracking, and retries. Students can save progress locally or export and restore a backup. It is ungraded practice; no responses are submitted automatically. Questions and explanations are original practice material, not an assessment key. No student data should be committed to the repository.
 
 ## Save, portability, and privacy
 
